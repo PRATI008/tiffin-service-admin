@@ -5,8 +5,8 @@ const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 const Login = () => {
   const navigate = useNavigate();
-  const [email, setEmail] = useState("admin@shripra.com");
-  const [password, setPassword] = useState("admin123");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -48,12 +48,12 @@ const Login = () => {
 
         <div style={{ marginBottom: 12 }}>
           <label style={{ display: "block", fontSize: 13, fontWeight: 600, marginBottom: 5 }}>Email</label>
-          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required style={{ width: "100%", padding: 10, borderRadius: 8, border: "1px solid #cbd5e1", boxSizing: "border-box" }} />
+          <input type="email" placeholder="Enter admin email" autoComplete="off" value={email} onChange={(e) => setEmail(e.target.value)} required style={{ width: "100%", padding: 10, borderRadius: 8, border: "1px solid #cbd5e1", boxSizing: "border-box" }} />
         </div>
 
         <div style={{ marginBottom: 18 }}>
           <label style={{ display: "block", fontSize: 13, fontWeight: 600, marginBottom: 5 }}>Password</label>
-          <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required style={{ width: "100%", padding: 10, borderRadius: 8, border: "1px solid #cbd5e1", boxSizing: "border-box" }} />
+          <input type="password" placeholder="Enter password" autoComplete="new-password" value={password} onChange={(e) => setPassword(e.target.value)} required style={{ width: "100%", padding: 10, borderRadius: 8, border: "1px solid #cbd5e1", boxSizing: "border-box" }} />
         </div>
 
         <button type="submit" disabled={loading} style={{ width: "100%", background: "#ea580c", color: "#fff", border: "none", padding: 11, borderRadius: 8, fontWeight: 600, fontSize: 15, cursor: "pointer" }}>
